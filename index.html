@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugasku — Papan Tugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="board">
+
+    <header class="board__header">
+      <div class="board__heading">
+        <p class="board__eyebrow" id="todayDate">Hari ini</p>
+        <h1 class="board__title">Papan Tugasku</h1>
+      </div>
+
+      <div class="board__stat">
+        <svg class="board__stat-ring" viewBox="0 0 64 64" width="56" height="56">
+          <circle class="ring-bg" cx="32" cy="32" r="27" />
+          <circle class="ring-fill" id="ringFill" cx="32" cy="32" r="27" />
+        </svg>
+        <span class="board__stat-text" id="progressLabel">0%</span>
+      </div>
+    </header>
+
+    <form class="add-form" id="addForm">
+      <input
+        type="text"
+        id="taskInput"
+        class="add-form__input"
+        placeholder="Tempel tugas baru di sini…"
+        autocomplete="off"
+        maxlength="120"
+      >
+      <button type="submit" class="add-form__button">Tempel <span aria-hidden="true">📌</span></button>
+    </form>
+
+    <nav class="tabs" id="filters">
+      <button class="tabs__btn is-active" data-filter="all">Semua</button>
+      <button class="tabs__btn" data-filter="active">Belum Selesai</button>
+      <button class="tabs__btn" data-filter="completed">Selesai</button>
+    </nav>
+
+    <section class="corkboard" id="corkboard">
+      <ul class="notes" id="taskList"></ul>
+      <p class="empty-state" id="emptyState">Papan masih kosong. Tempel tugas pertamamu di atas ✨</p>
+    </section>
+
+    <footer class="board__footer">
+      <span id="itemsLeft">0 tugas tersisa</span>
+      <button class="link-btn" id="clearCompleted">Bersihkan yang selesai</button>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
