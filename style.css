@@ -1,0 +1,384 @@
+:root {
+  --board: #C89A6C;
+  --board-deep: #A97D4F;
+  --paper: #FFFDF8;
+  --ink: #3A2C1E;
+  --ink-muted: #7C6A54;
+  --pin: #D6483F;
+  --pin-shine: #F2897F;
+
+  --note-yellow: #FCE388;
+  --note-yellow-edge: #E8CC66;
+  --note-pink: #FCB7C4;
+  --note-pink-edge: #E495A4;
+  --note-blue: #A6D9E8;
+  --note-blue-edge: #7FB9CC;
+  --note-green: #BFE3AE;
+  --note-green-edge: #9DC988;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 36px 16px 60px;
+
+  /* Tekstur papan gabus: bintik-bintik acak dari radial-gradient berlapis */
+  background-color: var(--board);
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(255,255,255,0.10) 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 8%, rgba(0,0,0,0.10) 1.4px, transparent 2px),
+    radial-gradient(circle at 45% 62%, rgba(0,0,0,0.08) 1px, transparent 1.6px),
+    radial-gradient(circle at 88% 70%, rgba(255,255,255,0.08) 1.2px, transparent 2px),
+    radial-gradient(circle at 25% 85%, rgba(0,0,0,0.10) 1px, transparent 1.6px),
+    radial-gradient(circle at 60% 35%, rgba(0,0,0,0.07) 1px, transparent 1.6px);
+  background-size: 140px 140px;
+}
+
+.board {
+  width: 100%;
+  max-width: 620px;
+}
+
+/* Header */
+.board__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.board__eyebrow {
+  font-size: 13px;
+  color: rgba(58, 44, 30, 0.7);
+  text-transform: capitalize;
+  margin-bottom: 2px;
+}
+
+.board__title {
+  font-family: 'Kalam', cursive;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--paper);
+  text-shadow: 0 2px 0 rgba(58,44,30,0.35);
+}
+
+.board__stat {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board__stat-ring {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 253, 248, 0.35);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 169.6;
+  stroke-dashoffset: 169.6;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.board__stat-text {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+/* Form tambah tugas */
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.add-form__input {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 3px 0 rgba(58,44,30,0.25), 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.add-form__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.add-form__input:focus {
+  outline: none;
+  box-shadow: 0 3px 0 rgba(58,44,30,0.25), 0 0 0 3px rgba(255,255,255,0.5), 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.add-form__button {
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--note-yellow);
+  box-shadow: 0 3px 0 var(--note-yellow-edge), 0 6px 14px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.add-form__button:hover {
+  filter: brightness(1.03);
+}
+
+.add-form__button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--note-yellow-edge), 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* Tab filter, seperti label folder gantung */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.tabs__btn {
+  border: none;
+  background: rgba(255,253,248,0.35);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tabs__btn.is-active {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Papan gabus tempat catatan ditempel */
+.corkboard {
+  border-radius: 16px;
+  padding: 26px 22px;
+  min-height: 140px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.25), inset 0 0 0 6px var(--board-deep);
+}
+
+.notes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 16px;
+  align-content: flex-start;
+}
+
+/* Setiap tugas = satu sticky note */
+.note {
+  position: relative;
+  width: 148px;
+  min-height: 120px;
+  padding: 20px 12px 12px;
+  border-radius: 3px;
+  background: var(--note-yellow);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.note:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+}
+
+.note--pink { background: var(--note-pink); }
+.note--blue { background: var(--note-blue); }
+.note--green { background: var(--note-green); }
+
+.note__pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--pin-shine), var(--pin) 70%);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.4);
+}
+
+.note__text {
+  font-family: 'Kalam', cursive;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink);
+  flex: 1;
+  word-break: break-word;
+}
+
+.note.is-done .note__text {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.note__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.note__checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(58,44,30,0.4);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.note__checkbox:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.note__checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+.note__delete {
+  border: none;
+  background: transparent;
+  color: rgba(58,44,30,0.5);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.note:hover .note__delete {
+  opacity: 1;
+}
+
+.note__delete:hover {
+  color: var(--pin);
+}
+
+/* Empty state */
+.empty-state {
+  display: none;
+  font-family: 'Kalam', cursive;
+  font-size: 17px;
+  color: rgba(255,253,248,0.85);
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.empty-state.is-visible {
+  display: block;
+}
+
+/* Footer */
+.board__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgba(255,253,248,0.85);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255,253,248,0.85);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-btn:hover {
+  color: #fff;
+}
+
+/* Aksesibilitas: fokus keyboard tetap terlihat */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  .note, .ring-fill, .add-form__button {
+    transition: none !important;
+  }
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 480px) {
+  body {
+    padding: 24px 12px 48px;
+  }
+
+  .board__title {
+    font-size: 30px;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .note {
+    width: calc(50% - 8px);
+  }
+
+  .corkboard {
+    padding: 20px 14px;
+  }
+}
